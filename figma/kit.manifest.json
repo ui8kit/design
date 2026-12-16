@@ -722,6 +722,72 @@
       ]
     },
     {
+      "name": "Setting Row",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Switch"
+      ]
+    },
+    {
+      "name": "Feature Item",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Icon/Star"
+      ]
+    },
+    {
+      "name": "Pricing Card",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Icon/Check"
+      ]
+    },
+    {
+      "name": "Post Card",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Image"
+      ]
+    },
+    {
+      "name": "Product Card",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Image"
+      ]
+    },
+    {
+      "name": "Cart Line",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Image",
+        "Input"
+      ]
+    },
+    {
+      "name": "Summary Line",
+      "level": "component",
+      "variants": 2,
+      "uses": []
+    },
+    {
+      "name": "Filter Option",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Checkbox"
+      ]
+    },
+    {
       "name": "Nav Bar",
       "level": "pattern",
       "variants": 2,
@@ -807,6 +873,188 @@
       ]
     },
     {
+      "name": "Page Header",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Text"
+      ]
+    },
+    {
+      "name": "Settings Panel",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Field",
+        "Separator",
+        "Setting Row",
+        "Text"
+      ]
+    },
+    {
+      "name": "Site Header",
+      "level": "pattern",
+      "variants": 4,
+      "uses": [
+        "Button",
+        "Icon/Layers",
+        "Link",
+        "Text"
+      ]
+    },
+    {
+      "name": "Hero",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Badge",
+        "Button",
+        "Image",
+        "Text"
+      ]
+    },
+    {
+      "name": "Feature Grid",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Feature Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Pricing Section",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Pricing Card",
+        "Text"
+      ]
+    },
+    {
+      "name": "FAQ",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Disclosure",
+        "Text"
+      ]
+    },
+    {
+      "name": "CTA Banner",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Text"
+      ]
+    },
+    {
+      "name": "Blog Grid",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Pagination",
+        "Post Card",
+        "Text"
+      ]
+    },
+    {
+      "name": "Newsletter",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Input",
+        "Text"
+      ]
+    },
+    {
+      "name": "Site Footer",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Link",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Filter Panel",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Filter Option",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Product Grid",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Pagination",
+        "Product Card",
+        "Select",
+        "Text"
+      ]
+    },
+    {
+      "name": "Product Detail",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Badge",
+        "Breadcrumb",
+        "Button",
+        "Disclosure",
+        "Image",
+        "Input",
+        "Label",
+        "Select",
+        "Text"
+      ]
+    },
+    {
+      "name": "Order Summary",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Input",
+        "Separator",
+        "Summary Line",
+        "Text"
+      ]
+    },
+    {
+      "name": "Cart List",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Cart Line",
+        "Link",
+        "Text"
+      ]
+    },
+    {
+      "name": "Checkout Form",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Field",
+        "Label",
+        "Radio",
+        "Select",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
       "name": "Dashboard Shell",
       "level": "template",
       "variants": 2,
@@ -821,6 +1069,37 @@
       "level": "template",
       "variants": 2,
       "uses": [
+        "Slot"
+      ]
+    },
+    {
+      "name": "Settings Page",
+      "level": "template",
+      "variants": 1,
+      "uses": [
+        "Nav Bar",
+        "Sidebar",
+        "Slot",
+        "Tabs"
+      ]
+    },
+    {
+      "name": "Marketing Page",
+      "level": "template",
+      "variants": 2,
+      "uses": [
+        "Site Footer",
+        "Site Header",
+        "Slot"
+      ]
+    },
+    {
+      "name": "Shop Page",
+      "level": "template",
+      "variants": 3,
+      "uses": [
+        "Site Footer",
+        "Site Header",
         "Slot"
       ]
     }
@@ -844,7 +1123,7 @@
     "ref": "6b22e973c0532b290474105be734adb18976b651",
     "figcraft": "0.18.1"
   },
-  "bytes": 192807,
-  "sha256": "b80ddbe7342f5891028966e42d39fe01dbb63acaafc265d6f3f9542adeab7ec1",
-  "specSha256": "1da1e5da83a1e1fd21bf66a55e1b38f0be05603b77a8c2148daafe7a5764a4d2"
+  "bytes": 238708,
+  "sha256": "a8a10d8958cc69a56ac655b09d8529c33bddf8095a9295a42a3817c746bf6f12",
+  "specSha256": "78a972fb744e731948886c9e2c17b77538d861e634d0d09509a1d88190728e47"
 }

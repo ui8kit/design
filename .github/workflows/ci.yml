@@ -14,7 +14,7 @@ jobs:
     name: Tests and checks (no engine)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - name: Type check
@@ -36,7 +36,7 @@ jobs:
         run: |
           if [ -n "$UI8KIT_FIGMA_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
           else echo "::notice::No UI8KIT_FIGMA_TOKEN secret: the engine build is skipped (the engine repository is private)."; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.access.outputs.ok == 'true'
       - uses: oven-sh/setup-bun@v2
         if: steps.access.outputs.ok == 'true'

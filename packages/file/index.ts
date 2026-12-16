@@ -17,6 +17,9 @@ import { primitives } from "../primitives";
 import { components } from "../components";
 import { patterns } from "../patterns";
 import { templates } from "../templates";
+import { appTemplates } from "../templates/apps";
+import { appComponents } from "../components/apps";
+import { appPatterns } from "../patterns/apps";
 import type { ScreenDef } from "../screens";
 import { CHANGELOG, KIT_VERSION } from "./meta";
 
@@ -42,7 +45,7 @@ export function createKit(root: string): { kit: Kit; skins: Skin[]; codegen: Cod
   const codegen = new Codegen(root);
   const recipes = loadRecipes(root);
   const kit = new Kit();
-  kit.add(...iconDefs(root), ...primitives({ recipes, codegen }), ...components(), ...patterns(), ...templates());
+  kit.add(...iconDefs(root), ...primitives({ recipes, codegen }), ...components(), ...appComponents(), ...patterns(), ...appPatterns(), ...templates(), ...appTemplates());
   return { kit, skins, codegen };
 }
 
