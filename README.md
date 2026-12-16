@@ -7,6 +7,9 @@ building anything.
 | File | What it is |
 | --- | --- |
 | [`figma/kit.fig`](figma/kit.fig) | The reference kit: foundations, primitives, components, patterns, templates, screens and themes |
+| [`figma/dashboard.fig`](figma/dashboard.fig) | The kit plus dashboard screens: overview, customers table, settings |
+| [`figma/marketing.fig`](figma/marketing.fig) | The kit plus website screens: landing, pricing, blog |
+| [`figma/commerce.fig`](figma/commerce.fig) | The kit plus store screens: catalog, product, cart, checkout |
 
 Previews of every page are in [`figma/previews/`](figma/previews/).
 
@@ -19,8 +22,8 @@ Previews of every page are in [`figma/previews/`](figma/previews/).
    states (hover, focus, pressed, disabled, invalid) and a documentation frame each (anatomy, props table, examples)
 4. **Components** (molecules): Field, Badge, Alert, Card, Tabs, Menu, Pagination, Toast, Breadcrumb, Avatar and more
 5. **Patterns** (organisms): Nav Bar, Sidebar, Data Table, Empty State, Stepper, Login Form and more
-6. **Templates**: Dashboard Shell, Auth
-7. **Screens**: login and dashboard at 1440 and 375, light and dark
+6. **Templates**: Dashboard Shell, Settings Page, Auth, Marketing Page, Shop Page
+7. **Screens**: login and dashboard at 1440 and 375, light and dark (each app file has its own screens)
 8. **Themes**: the same screen in every skin and mode
 
 Two skins, **Default** (the shadcn/ui neutral palette) and **Sky**, each with **Light** and **Dark** modes. Select a
