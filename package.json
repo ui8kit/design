@@ -1,0 +1,18 @@
+{
+  "name": "@ui8kit/design",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Production-grade Figma kits of atomic design, generated from the UI8Kit codegen primitives and shadcn recipes.",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "check": "bun scripts/check.ts",
+    "preview": "bun scripts/preview.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "1.2.20",
+    "typescript": "5.9.2"
+  }
+}

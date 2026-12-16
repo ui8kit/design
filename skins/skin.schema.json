@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UI8Kit design skin",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "radius",
+    "fonts",
+    "fontStyles",
+    "light",
+    "dark",
+    "shadows"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "radius": {
+      "type": "number",
+      "description": "Base radius in px (--radius). The kit derives radius-sm/md/lg/xl with fixed multipliers."
+    },
+    "fonts": {
+      "type": "object",
+      "required": [
+        "sans",
+        "mono"
+      ],
+      "properties": {
+        "sans": {
+          "type": "string"
+        },
+        "mono": {
+          "type": "string"
+        }
+      }
+    },
+    "fontStyles": {
+      "type": "object",
+      "required": [
+        "normal",
+        "medium",
+        "semibold",
+        "bold"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "light": {
+      "type": "object",
+      "description": "shadcn tokens, any CSS colour (oklch, hsl, rgb, hex)",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "dark": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "shadows": {
+      "type": "object",
+      "required": [
+        "light",
+        "dark"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

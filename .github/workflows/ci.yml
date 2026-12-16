@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tests and checks (no engine)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Type check
+        run: bunx tsc -p .
+      - name: Unit tests and gates
+        run: bun test
+      - name: Checks on the committed files (atomic, tokens, 8+4, Cyrillic, manifest)
+        run: bun run check -- --quick
+
+  build:
+    name: Engine build, byte-identical rebuild, re-import, previews
+    needs: checks
+    runs-on: ubuntu-latest
+    env:
+      UI8KIT_FIGMA_TOKEN: ${{ secrets.UI8KIT_FIGMA_TOKEN }}
+    steps:
+      - name: Engine access
+        id: access
+        run: |
+          if [ -n "$UI8KIT_FIGMA_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::No UI8KIT_FIGMA_TOKEN secret: the engine build is skipped (the engine repository is private)."; fi
+      - uses: actions/checkout@v4
+        if: steps.access.outputs.ok == 'true'
+      - uses: oven-sh/setup-bun@v2
+        if: steps.access.outputs.ok == 'true'
+      - if: steps.access.outputs.ok == 'true'
+        run: bun install --frozen-lockfile
+      - name: FigCraft CLI
+        if: steps.access.outputs.ok == 'true'
+        run: sh scripts/get-figcraft-cli.sh
+      - name: Full check (clones and builds the engine at ENGINE_REF)
+        if: steps.access.outputs.ok == 'true'
+        run: bun run check
+      - name: Previews
+        if: steps.access.outputs.ok == 'true'
+        run: bun run preview
+      - uses: actions/upload-artifact@v4
+        if: steps.access.outputs.ok == 'true'
+        with:
+          name: figma-${{ github.sha }}
+          path: |
+            figma/
+            export/*/preview/
