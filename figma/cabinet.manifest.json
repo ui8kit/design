@@ -1,0 +1,1474 @@
+{
+  "app": "cabinet",
+  "title": "UI8Kit Cabinet",
+  "kitVersion": "0.2.0",
+  "sources": {
+    "codegen": "a6ad65a66aeef420b36c3483a34e022c11676bd6",
+    "shadcn": "new-york-v4 (sources/shadcn)",
+    "lucide": "1.57.0"
+  },
+  "skins": [
+    "default",
+    "sky"
+  ],
+  "components": [
+    {
+      "name": "Icon/Activity",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ArrowDown",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ArrowRight",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ArrowUpDown",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ArrowUpRight",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ArrowUp",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Bell",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Bold",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CalendarDays",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CalendarPlus",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Calendar",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ChartColumn",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Check",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ChevronDown",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ChevronLeft",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ChevronRight",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ChevronUp",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ChevronsUpDown",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CircleAlert",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CircleCheck",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CircleDot",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CircleHelp",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CirclePlus",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CircleUser",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Clock",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Columns2",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Copy",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CreditCard",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/DollarSign",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Download",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/EllipsisVertical",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Ellipsis",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ExternalLink",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Eye",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/FileCode",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/FileText",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/File",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Filter",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/FolderOpen",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Folder",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/GripVertical",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/History",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/House",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Image",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Inbox",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Info",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Italic",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Layers",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/LayoutDashboard",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/LayoutGrid",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ListChecks",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ListFilter",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/LoaderCircle",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Lock",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/LogIn",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/LogOut",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Mail",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/MapPin",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Menu",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Minus",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Moon",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/PackageCheck",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Package",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Palette",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/PanelLeft",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Pencil",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Pin",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Plus",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Receipt",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/RefreshCw",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/SearchX",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Search",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Send",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Settings",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ShieldCheck",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ShoppingBag",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ShoppingCart",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/SlidersHorizontal",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/SquareCheck",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/SquareKanban",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Star",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/StickyNote",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Sun",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Tag",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Trash2",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/TrendingDown",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/TrendingUp",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/TriangleAlert",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Truck",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Underline",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Upload",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/User",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Users",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/X",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Zap",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Box",
+      "level": "primitive",
+      "variants": 4,
+      "uses": []
+    },
+    {
+      "name": "Text",
+      "level": "primitive",
+      "variants": 32,
+      "uses": []
+    },
+    {
+      "name": "Button",
+      "level": "primitive",
+      "variants": 115,
+      "uses": [
+        "Icon/Plus"
+      ]
+    },
+    {
+      "name": "Link",
+      "level": "primitive",
+      "variants": 3,
+      "uses": [
+        "Icon/ExternalLink"
+      ]
+    },
+    {
+      "name": "Icon",
+      "level": "primitive",
+      "variants": 5,
+      "uses": [
+        "Icon/Info"
+      ]
+    },
+    {
+      "name": "Image",
+      "level": "primitive",
+      "variants": 3,
+      "uses": [
+        "Icon/Image"
+      ]
+    },
+    {
+      "name": "Label",
+      "level": "primitive",
+      "variants": 2,
+      "uses": []
+    },
+    {
+      "name": "Input",
+      "level": "primitive",
+      "variants": 8,
+      "uses": [
+        "Icon/Search"
+      ]
+    },
+    {
+      "name": "Textarea",
+      "level": "primitive",
+      "variants": 8,
+      "uses": []
+    },
+    {
+      "name": "Select",
+      "level": "primitive",
+      "variants": 8,
+      "uses": [
+        "Icon/ChevronDown"
+      ]
+    },
+    {
+      "name": "Select Option",
+      "level": "primitive",
+      "variants": 4,
+      "uses": [
+        "Icon/Check"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "level": "primitive",
+      "variants": 8,
+      "uses": [
+        "Icon/Check"
+      ]
+    },
+    {
+      "name": "Radio",
+      "level": "primitive",
+      "variants": 8,
+      "uses": []
+    },
+    {
+      "name": "Switch",
+      "level": "primitive",
+      "variants": 6,
+      "uses": []
+    },
+    {
+      "name": "Progress",
+      "level": "primitive",
+      "variants": 5,
+      "uses": []
+    },
+    {
+      "name": "Meter",
+      "level": "primitive",
+      "variants": 3,
+      "uses": []
+    },
+    {
+      "name": "Separator",
+      "level": "primitive",
+      "variants": 2,
+      "uses": []
+    },
+    {
+      "name": "Disclosure",
+      "level": "primitive",
+      "variants": 6,
+      "uses": [
+        "Icon/ChevronDown",
+        "Icon/ChevronUp"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "level": "primitive",
+      "variants": 2,
+      "uses": [
+        "Icon/X"
+      ]
+    },
+    {
+      "name": "Form",
+      "level": "primitive",
+      "variants": 2,
+      "uses": []
+    },
+    {
+      "name": "Slot",
+      "level": "primitive",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Field",
+      "level": "component",
+      "variants": 9,
+      "uses": [
+        "Input"
+      ]
+    },
+    {
+      "name": "Badge",
+      "level": "component",
+      "variants": 4,
+      "uses": []
+    },
+    {
+      "name": "Alert",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Icon/CircleAlert",
+        "Icon/Info"
+      ]
+    },
+    {
+      "name": "Card",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Button"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "level": "component",
+      "variants": 3,
+      "uses": []
+    },
+    {
+      "name": "Menu",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Separator"
+      ]
+    },
+    {
+      "name": "Pagination",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Button"
+      ]
+    },
+    {
+      "name": "Toast",
+      "level": "component",
+      "variants": 3,
+      "uses": [
+        "Icon/CircleAlert",
+        "Icon/CircleCheck",
+        "Icon/Info",
+        "Icon/X"
+      ]
+    },
+    {
+      "name": "Breadcrumb",
+      "level": "component",
+      "variants": 3,
+      "uses": [
+        "Icon/ChevronRight",
+        "Link"
+      ]
+    },
+    {
+      "name": "Avatar",
+      "level": "component",
+      "variants": 3,
+      "uses": []
+    },
+    {
+      "name": "Nav Item",
+      "level": "component",
+      "variants": 3,
+      "uses": [
+        "Icon/LayoutDashboard"
+      ]
+    },
+    {
+      "name": "Stat",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Icon/TrendingDown",
+        "Icon/TrendingUp"
+      ]
+    },
+    {
+      "name": "Step",
+      "level": "component",
+      "variants": 3,
+      "uses": [
+        "Icon/Check"
+      ]
+    },
+    {
+      "name": "Confirm Dialog",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Button"
+      ]
+    },
+    {
+      "name": "Setting Row",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Switch"
+      ]
+    },
+    {
+      "name": "Feature Item",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Icon/Star"
+      ]
+    },
+    {
+      "name": "Pricing Card",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Icon/Check"
+      ]
+    },
+    {
+      "name": "Post Card",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Image"
+      ]
+    },
+    {
+      "name": "Product Card",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Image"
+      ]
+    },
+    {
+      "name": "Cart Line",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Image",
+        "Input"
+      ]
+    },
+    {
+      "name": "Summary Line",
+      "level": "component",
+      "variants": 2,
+      "uses": []
+    },
+    {
+      "name": "Filter Option",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Checkbox"
+      ]
+    },
+    {
+      "name": "Brand",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Icon/Layers"
+      ]
+    },
+    {
+      "name": "Delta",
+      "level": "component",
+      "variants": 5,
+      "uses": [
+        "Icon/Minus",
+        "Icon/TrendingDown",
+        "Icon/TrendingUp"
+      ]
+    },
+    {
+      "name": "Chip",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Icon/X"
+      ]
+    },
+    {
+      "name": "Status Dot",
+      "level": "component",
+      "variants": 7,
+      "uses": []
+    },
+    {
+      "name": "Progress Item",
+      "level": "component",
+      "variants": 16,
+      "uses": []
+    },
+    {
+      "name": "Legend Item",
+      "level": "component",
+      "variants": 5,
+      "uses": []
+    },
+    {
+      "name": "Activity Item",
+      "level": "component",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Deadline Item",
+      "level": "component",
+      "variants": 4,
+      "uses": []
+    },
+    {
+      "name": "Quick Action",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Icon/Plus"
+      ]
+    },
+    {
+      "name": "Kanban Card",
+      "level": "component",
+      "variants": 8,
+      "uses": [
+        "Icon/Clock"
+      ]
+    },
+    {
+      "name": "Calendar Event",
+      "level": "component",
+      "variants": 12,
+      "uses": []
+    },
+    {
+      "name": "Event Block",
+      "level": "component",
+      "variants": 12,
+      "uses": []
+    },
+    {
+      "name": "Day Number",
+      "level": "component",
+      "variants": 3,
+      "uses": []
+    },
+    {
+      "name": "Nav Bar",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Avatar",
+        "Breadcrumb",
+        "Button",
+        "Input",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Sidebar",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Avatar",
+        "Icon/ChevronsUpDown",
+        "Icon/Layers",
+        "Nav Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Stats Row",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Stat"
+      ]
+    },
+    {
+      "name": "Chart Panel",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Tabs",
+        "Text"
+      ]
+    },
+    {
+      "name": "Data Table",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Badge",
+        "Button",
+        "Checkbox",
+        "Input",
+        "Pagination",
+        "Text"
+      ]
+    },
+    {
+      "name": "Empty State",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Icon/SearchX",
+        "Text"
+      ]
+    },
+    {
+      "name": "Stepper",
+      "level": "pattern",
+      "variants": 4,
+      "uses": [
+        "Separator",
+        "Step"
+      ]
+    },
+    {
+      "name": "Login Form",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Field",
+        "Link",
+        "Text"
+      ]
+    },
+    {
+      "name": "Page Header",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Text"
+      ]
+    },
+    {
+      "name": "Settings Panel",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Field",
+        "Separator",
+        "Setting Row",
+        "Text"
+      ]
+    },
+    {
+      "name": "Site Header",
+      "level": "pattern",
+      "variants": 4,
+      "uses": [
+        "Button",
+        "Icon/Layers",
+        "Link",
+        "Text"
+      ]
+    },
+    {
+      "name": "Hero",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Badge",
+        "Button",
+        "Image",
+        "Text"
+      ]
+    },
+    {
+      "name": "Feature Grid",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Feature Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Pricing Section",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Pricing Card",
+        "Text"
+      ]
+    },
+    {
+      "name": "FAQ",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Disclosure",
+        "Text"
+      ]
+    },
+    {
+      "name": "CTA Banner",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Text"
+      ]
+    },
+    {
+      "name": "Blog Grid",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Pagination",
+        "Post Card",
+        "Text"
+      ]
+    },
+    {
+      "name": "Newsletter",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Input",
+        "Text"
+      ]
+    },
+    {
+      "name": "Site Footer",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Link",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Filter Panel",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Button",
+        "Filter Option",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Product Grid",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Pagination",
+        "Product Card",
+        "Select",
+        "Text"
+      ]
+    },
+    {
+      "name": "Product Detail",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Badge",
+        "Breadcrumb",
+        "Button",
+        "Disclosure",
+        "Image",
+        "Input",
+        "Label",
+        "Select",
+        "Text"
+      ]
+    },
+    {
+      "name": "Order Summary",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Input",
+        "Separator",
+        "Summary Line",
+        "Text"
+      ]
+    },
+    {
+      "name": "Cart List",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Cart Line",
+        "Link",
+        "Text"
+      ]
+    },
+    {
+      "name": "Checkout Form",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Field",
+        "Label",
+        "Radio",
+        "Select",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Cabinet Sidebar",
+      "level": "pattern",
+      "variants": 3,
+      "uses": [
+        "Brand",
+        "Nav Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Search Palette",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Input",
+        "Nav Item",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Filter Bar",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Chip",
+        "Input"
+      ]
+    },
+    {
+      "name": "Metric Widget",
+      "level": "pattern",
+      "variants": 5,
+      "uses": [
+        "Delta",
+        "Icon/DollarSign",
+        "Text"
+      ]
+    },
+    {
+      "name": "Status Breakdown Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Legend Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Deadlines Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Deadline Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Progress Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Progress Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Note Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Icon/Pin",
+        "Text"
+      ]
+    },
+    {
+      "name": "Activity Feed Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Activity Item",
+        "Link",
+        "Text"
+      ]
+    },
+    {
+      "name": "Quick Actions Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Quick Action",
+        "Text"
+      ]
+    },
+    {
+      "name": "Kanban Board",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Badge",
+        "Kanban Card",
+        "Status Dot",
+        "Text"
+      ]
+    },
+    {
+      "name": "Calendar",
+      "level": "pattern",
+      "variants": 3,
+      "uses": [
+        "Button",
+        "Calendar Event",
+        "Day Number",
+        "Event Block",
+        "Tabs",
+        "Text"
+      ]
+    },
+    {
+      "name": "Dashboard Shell",
+      "level": "template",
+      "variants": 2,
+      "uses": [
+        "Nav Bar",
+        "Sidebar",
+        "Slot"
+      ]
+    },
+    {
+      "name": "Auth",
+      "level": "template",
+      "variants": 2,
+      "uses": [
+        "Slot"
+      ]
+    },
+    {
+      "name": "Settings Page",
+      "level": "template",
+      "variants": 1,
+      "uses": [
+        "Nav Bar",
+        "Sidebar",
+        "Slot",
+        "Tabs"
+      ]
+    },
+    {
+      "name": "Marketing Page",
+      "level": "template",
+      "variants": 2,
+      "uses": [
+        "Site Footer",
+        "Site Header",
+        "Slot"
+      ]
+    },
+    {
+      "name": "Shop Page",
+      "level": "template",
+      "variants": 3,
+      "uses": [
+        "Site Footer",
+        "Site Header",
+        "Slot"
+      ]
+    },
+    {
+      "name": "Cabinet Shell",
+      "level": "template",
+      "variants": 2,
+      "uses": [
+        "Cabinet Sidebar",
+        "Nav Bar",
+        "Page Header",
+        "Slot"
+      ]
+    }
+  ],
+  "screens": [
+    "Cabinet / 1440 / Light",
+    "Cabinet / 1440 / Dark",
+    "Cabinet / 375 / Light",
+    "Cabinet / 375 / Dark",
+    "Board / 1440 / Light",
+    "Board / 1440 / Dark",
+    "Calendar month / 1440 / Light",
+    "Calendar month / 1440 / Dark",
+    "Calendar week / 1440 / Light",
+    "Calendar week / 1440 / Dark",
+    "Calendar day / 375 / Light",
+    "Calendar day / 375 / Dark",
+    "Cabinet / Default / Light",
+    "Cabinet / Default / Dark",
+    "Cabinet / Sky / Light",
+    "Cabinet / Sky / Dark"
+  ],
+  "engine": {
+    "repo": "github.com/ui8kit/figma",
+    "ref": "6b22e973c0532b290474105be734adb18976b651",
+    "figcraft": "0.18.1"
+  },
+  "bytes": 323440,
+  "sha256": "c00ee32df9fbaa4a22dc8ee2c35f89682520f3aeff1d0e22e99b327da965217f",
+  "specSha256": "6ce22336b63392737d4510d75ff919e8182f2e8e182a97f77d9d406c3d317d00"
+}

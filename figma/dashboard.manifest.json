@@ -1,7 +1,7 @@
 {
   "app": "dashboard",
   "title": "UI8Kit Dashboard",
-  "kitVersion": "0.1.0",
+  "kitVersion": "0.2.0",
   "sources": {
     "codegen": "a6ad65a66aeef420b36c3483a34e022c11676bd6",
     "shadcn": "new-york-v4 (sources/shadcn)",
@@ -56,6 +56,18 @@
     },
     {
       "name": "Icon/Bold",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CalendarDays",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/CalendarPlus",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -133,7 +145,19 @@
       "uses": []
     },
     {
+      "name": "Icon/CirclePlus",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/CircleUser",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Clock",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -229,6 +253,18 @@
       "uses": []
     },
     {
+      "name": "Icon/GripVertical",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/History",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/House",
       "level": "foundation",
       "variants": 1,
@@ -271,6 +307,18 @@
       "uses": []
     },
     {
+      "name": "Icon/LayoutGrid",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ListChecks",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/ListFilter",
       "level": "foundation",
       "variants": 1,
@@ -307,6 +355,12 @@
       "uses": []
     },
     {
+      "name": "Icon/MapPin",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/Menu",
       "level": "foundation",
       "variants": 1,
@@ -325,7 +379,19 @@
       "uses": []
     },
     {
+      "name": "Icon/PackageCheck",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/Package",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Palette",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -343,7 +409,19 @@
       "uses": []
     },
     {
+      "name": "Icon/Pin",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/Plus",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Receipt",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -367,6 +445,12 @@
       "uses": []
     },
     {
+      "name": "Icon/Send",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/Settings",
       "level": "foundation",
       "variants": 1,
@@ -374,6 +458,12 @@
     },
     {
       "name": "Icon/ShieldCheck",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/ShoppingBag",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -397,13 +487,31 @@
       "uses": []
     },
     {
+      "name": "Icon/SquareKanban",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/Star",
       "level": "foundation",
       "variants": 1,
       "uses": []
     },
     {
+      "name": "Icon/StickyNote",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
       "name": "Icon/Sun",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Tag",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -428,6 +536,12 @@
     },
     {
       "name": "Icon/TriangleAlert",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Truck",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -458,6 +572,12 @@
     },
     {
       "name": "Icon/X",
+      "level": "foundation",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Icon/Zap",
       "level": "foundation",
       "variants": 1,
       "uses": []
@@ -612,7 +732,7 @@
     {
       "name": "Field",
       "level": "component",
-      "variants": 3,
+      "variants": 9,
       "uses": [
         "Input"
       ]
@@ -786,6 +906,96 @@
       "uses": [
         "Checkbox"
       ]
+    },
+    {
+      "name": "Brand",
+      "level": "component",
+      "variants": 1,
+      "uses": [
+        "Icon/Layers"
+      ]
+    },
+    {
+      "name": "Delta",
+      "level": "component",
+      "variants": 5,
+      "uses": [
+        "Icon/Minus",
+        "Icon/TrendingDown",
+        "Icon/TrendingUp"
+      ]
+    },
+    {
+      "name": "Chip",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Icon/X"
+      ]
+    },
+    {
+      "name": "Status Dot",
+      "level": "component",
+      "variants": 7,
+      "uses": []
+    },
+    {
+      "name": "Progress Item",
+      "level": "component",
+      "variants": 16,
+      "uses": []
+    },
+    {
+      "name": "Legend Item",
+      "level": "component",
+      "variants": 5,
+      "uses": []
+    },
+    {
+      "name": "Activity Item",
+      "level": "component",
+      "variants": 1,
+      "uses": []
+    },
+    {
+      "name": "Deadline Item",
+      "level": "component",
+      "variants": 4,
+      "uses": []
+    },
+    {
+      "name": "Quick Action",
+      "level": "component",
+      "variants": 2,
+      "uses": [
+        "Icon/Plus"
+      ]
+    },
+    {
+      "name": "Kanban Card",
+      "level": "component",
+      "variants": 8,
+      "uses": [
+        "Icon/Clock"
+      ]
+    },
+    {
+      "name": "Calendar Event",
+      "level": "component",
+      "variants": 12,
+      "uses": []
+    },
+    {
+      "name": "Event Block",
+      "level": "component",
+      "variants": 12,
+      "uses": []
+    },
+    {
+      "name": "Day Number",
+      "level": "component",
+      "variants": 3,
+      "uses": []
     },
     {
       "name": "Nav Bar",
@@ -1055,6 +1265,126 @@
       ]
     },
     {
+      "name": "Cabinet Sidebar",
+      "level": "pattern",
+      "variants": 3,
+      "uses": [
+        "Brand",
+        "Nav Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Search Palette",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Input",
+        "Nav Item",
+        "Separator",
+        "Text"
+      ]
+    },
+    {
+      "name": "Filter Bar",
+      "level": "pattern",
+      "variants": 2,
+      "uses": [
+        "Button",
+        "Chip",
+        "Input"
+      ]
+    },
+    {
+      "name": "Metric Widget",
+      "level": "pattern",
+      "variants": 5,
+      "uses": [
+        "Delta",
+        "Icon/DollarSign",
+        "Text"
+      ]
+    },
+    {
+      "name": "Status Breakdown Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Legend Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Deadlines Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Deadline Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Progress Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Progress Item",
+        "Text"
+      ]
+    },
+    {
+      "name": "Note Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Icon/Pin",
+        "Text"
+      ]
+    },
+    {
+      "name": "Activity Feed Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Activity Item",
+        "Link",
+        "Text"
+      ]
+    },
+    {
+      "name": "Quick Actions Widget",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Quick Action",
+        "Text"
+      ]
+    },
+    {
+      "name": "Kanban Board",
+      "level": "pattern",
+      "variants": 1,
+      "uses": [
+        "Badge",
+        "Kanban Card",
+        "Status Dot",
+        "Text"
+      ]
+    },
+    {
+      "name": "Calendar",
+      "level": "pattern",
+      "variants": 3,
+      "uses": [
+        "Button",
+        "Calendar Event",
+        "Day Number",
+        "Event Block",
+        "Tabs",
+        "Text"
+      ]
+    },
+    {
       "name": "Dashboard Shell",
       "level": "template",
       "variants": 2,
@@ -1102,6 +1432,17 @@
         "Site Header",
         "Slot"
       ]
+    },
+    {
+      "name": "Cabinet Shell",
+      "level": "template",
+      "variants": 2,
+      "uses": [
+        "Cabinet Sidebar",
+        "Nav Bar",
+        "Page Header",
+        "Slot"
+      ]
     }
   ],
   "screens": [
@@ -1123,7 +1464,7 @@
     "ref": "6b22e973c0532b290474105be734adb18976b651",
     "figcraft": "0.18.1"
   },
-  "bytes": 239535,
-  "sha256": "c903d8a1b40026059cf077cba591775c08857e8015e1528a25f69e2be0985402",
-  "specSha256": "1f44a95d9d99683ee96230ebb22e30e231631739d58e7034d169c3b65d9f5cc7"
+  "bytes": 306374,
+  "sha256": "fb8c3f860fd022bbaaae36cedd8c1606031ce54af92cf389a9784cbe0c484fdc",
+  "specSha256": "4f37194c231d9a794c7c7ed95f7c26e9edb8e051a1641c5044d9f5591dd59c82"
 }

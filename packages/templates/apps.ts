@@ -9,7 +9,7 @@ export function appTemplates(): ComponentDef[] {
     {
       name: "Settings Page", level: "template", group: "App", source: "Sidebar, Nav Bar, Page Header, Tabs, Slot",
       description: "An app page with a title, tabs and one content column.",
-      build: () => F("settings page", { dir: "h", w: 1440, h: 900, fill: "background", clip: true }, [
+      build: () => F("settings page", { dir: "h", w: 1440, h: 896, fill: "background", clip: true }, [
         I("Sidebar", { h: "fill" }),
         F("main", { dir: "v", w: "fill", h: "fill" }, [
           I("Nav Bar", { variant: { Viewport: "desktop" }, w: "fill" }),

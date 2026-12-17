@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import path from "node:path";
 import { Kit } from "../packages/core/kit";
 import { F, I, T } from "../packages/core/node";
-import { atomic, cyrillicSpec, grid, tokens } from "../packages/checks";
+import { atomic, cyrillicSpec, grid, measured, tokens } from "../packages/checks";
 import { buildFile } from "../packages/file";
 import kitApp from "../apps/kit/app";
 
@@ -43,10 +43,38 @@ describe("grid check", () => {
   test("a 4 px step outside a control fails, inside a control passes", () => {
     const k = new Kit().add(
       { name: "Card", level: "component", group: "t", description: "", build: () => F("card", { dir: "v", gap: 12, pad: 16 }) },
-      { name: "Button", level: "primitive", group: "t", description: "", build: () => F("button", { dir: "h", gap: 4, pad: [0, 12], h: 36 }) },
+      { name: "Button", level: "primitive", group: "t", description: "", build: () => F("button", { dir: "h", gap: 4, pad: [0, 12], h: 40 }) },
     );
     k.buildAll();
     expect(grid(k, []).map((f) => f.rule + " " + f.where)).toEqual(["GRID001 Card > card"]);
+  });
+});
+
+describe("strict 8 px grid", () => {
+  test("a 36 px button fails GRID004, 40 px passes", () => {
+    const mk = (h: number) => { const k = new Kit().add({ name: "Button", level: "primitive", group: "t", description: "", build: () => F("button", { dir: "h", pad: [0, 16], h }) }); k.buildAll(); return grid(k, []).map((f) => f.rule); };
+    expect(mk(36)).toContain("GRID004");
+    expect(mk(40)).toEqual([]);
+  });
+  test("a fixed 900 px pattern height fails, a 4 px size passes only for a small element", () => {
+    const k = new Kit().add(
+      { name: "Panel", level: "pattern", group: "t", description: "", build: () => F("panel", { dir: "v", w: 256, h: 900 }) },
+      { name: "Chip", level: "component", group: "t", description: "", build: () => F("chip", { dir: "h", h: 20, gap: 4 }) },
+      { name: "Card", level: "component", group: "t", description: "", build: () => F("card", { dir: "h", h: 20 }) },
+    );
+    k.buildAll();
+    expect(grid(k, []).map((f) => f.rule + " " + f.where)).toEqual(["GRID003 Panel > panel", "GRID003 Card > card"]);
+  });
+  test("measured sizes off the grid fail GRID005", () => {
+    const doc = { pages: [1, 2], nodes: {
+      "1": { type: "page", name: "Components", width: 0, height: 0, children: [3] },
+      "2": { type: "page", name: "Screens", width: 0, height: 0, children: [5] },
+      "3": { type: "componentSet", name: "Stat", width: 300, height: 200, children: [4] },
+      "4": { type: "component", name: "Trend=up", width: 256, height: 134 },
+      "5": { type: "frame", name: "Dashboard / 1440 / Light", width: 1440, height: 896, children: [6] },
+      "6": { type: "instance", name: "Chart Panel", width: 1120, height: 346 },
+    } };
+    expect(measured(doc, "x").map((f) => f.rule + " " + f.where)).toEqual(["GRID005 x / Stat [Trend=up]", "GRID005 x / Dashboard / 1440 / Light > Chart Panel"]);
   });
 });
 

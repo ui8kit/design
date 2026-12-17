@@ -1,7 +1,7 @@
 // The component registry: every component set of the kit is a ComponentDef with an atomic level.
 // The kit expands the variant axes, lays the variants out on a grid, resolves partial variant names of instances
 // and records which set references which (the atomic check reads that graph).
-import { type FNode, variantName } from "./node";
+import { type FNode, TEXT_SIZES, variantName } from "./node";
 
 export type Level = "foundation" | "primitive" | "component" | "pattern" | "template";
 export const LEVELS: Level[] = ["foundation", "primitive", "component", "pattern", "template"];
@@ -42,12 +42,12 @@ export function combos(axes: Axis[] = []): Record<string, string>[] {
 }
 
 // ---- size estimate (for laying variants and frames out before FigCraft measures them) --------------------
-const SIZES: Record<string, [number, number]> = { xs: [12, 16], sm: [14, 20], base: [16, 24], lg: [18, 28], xl: [20, 28], "2xl": [24, 32], "3xl": [30, 36], "4xl": [36, 40] };
+const SIZES: Record<string, [number, number]> = TEXT_SIZES;
 export function estimate(n: FNode, kit?: Kit): { w: number; h: number } {
   const p = n.props ?? {};
   if (n.type === "text") {
     const m = /text-(\w+)\//.exec(n.styles?.[0] ?? "") ?? [];
-    const [fs, lh] = SIZES[m[1] ?? "sm"] ?? [14, 20];
+    const [fs, lh] = SIZES[m[1] ?? "sm"] ?? [14, 24];
     const w = p.width ?? Math.ceil(String(n.characters).length * fs * 0.56);
     const lines = p.width ? Math.max(1, Math.ceil((String(n.characters).length * fs * 0.56) / p.width)) : 1;
     return { w, h: lh * lines };

@@ -85,6 +85,8 @@ export function F(name: string, o: FrameOpts = {}, children: FNode[] = []): FNod
     if (o.sides) props.strokeSides = o.sides;
     if (o.dashed) props.dashes = [4, 4];
     bind.stroke = s.token;
+    // a border never takes layout space (the Figma default), so sizes stay on the 8 px grid
+    if (o.dir !== "none") props.strokesIncluded = false;
   }
   if (o.radius && o.radius !== "none") {
     if (o.radius === "full") props.cornerRadius = 9999;
@@ -106,7 +108,7 @@ export function F(name: string, o: FrameOpts = {}, children: FNode[] = []): FNod
 export type TextSize = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "4xl";
 export type Weight = "normal" | "medium" | "semibold" | "bold";
 export const TEXT_SIZES: Record<TextSize, [number, number]> = {
-  xs: [12, 16], sm: [14, 20], base: [16, 24], lg: [18, 28], xl: [20, 28], "2xl": [24, 32], "3xl": [30, 36], "4xl": [36, 40],
+  xs: [12, 16], sm: [14, 24], base: [16, 24], lg: [18, 24], xl: [20, 32], "2xl": [24, 32], "3xl": [30, 40], "4xl": [36, 48],
 };
 export const textStyle = (size: TextSize, weight: Weight = "normal", mono = false) => (mono ? "mono/" : "") + "text-" + size + "/" + weight;
 

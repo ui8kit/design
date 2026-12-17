@@ -1,6 +1,7 @@
 // Level 3, Patterns (organisms): sections built from components (molecules) and primitives (atoms).
 import type { ComponentDef } from "../core/kit";
 import { F, G, I, T, type FNode } from "../core/node";
+import { ntext } from "../core/compose";
 
 const swap = (icon: string) => "@component:Icon/" + icon;
 const iconBtn = (icon: string, variant = "ghost") => I("Button", { variant: { Variant: variant, Size: "icon", State: "Default" }, props: { Icon: swap(icon) }, name: "button " + icon });
@@ -42,7 +43,7 @@ export function patterns(): ComponentDef[] {
     description: "The app sidebar: brand, navigation groups and the account row.",
     build: () => {
       const item = (label: string, icon: string, active = false) => I("Nav Item", { variant: { State: active ? "Active" : "Default" }, props: { Label: label, Icon: swap(icon) }, w: "fill", name: label });
-      return F("sidebar", { dir: "v", w: 256, h: 900, pad: 8, gap: 8, fill: "sidebar", stroke: "sidebar-border", sides: [0, 1, 0, 0] }, [
+      return F("sidebar", { dir: "v", w: 256, h: 896, pad: 8, gap: 8, fill: "sidebar", stroke: "sidebar-border", sides: [0, 1, 0, 0] }, [
         F("header", { dir: "h", w: "fill", pad: 8, gap: 8, cross: "center" }, [
           F("brand", { dir: "h", w: 32, h: 32, radius: "lg", fill: "sidebar-primary", main: "center", cross: "center" }, [G("Layers", 16, "sidebar-primary-foreground")]),
           F("names", { dir: "v", w: "fill" }, [text("Acme Inc.", "span"), text("Enterprise", "small", "muted")]),
@@ -128,9 +129,9 @@ export function patterns(): ComponentDef[] {
     name: "Empty State", level: "pattern", group: "Feedback", source: "shadcn empty: Icon, Text, Button",
     description: "Shown when a list has nothing to show.",
     build: () => F("empty state", { dir: "v", w: 480, pad: 48, gap: 16, cross: "center", stroke: "border", dashed: true, radius: "xl" }, [
-      F("icon", { dir: "h", w: 48, h: 48, radius: "full", fill: "muted", main: "center", cross: "center" }, [G("SearchX", 24, "muted-foreground")]),
-      text("No results found", "h4"),
-      text("Try adjusting your search or filter to find what you are looking for.", "span", "muted"),
+      F("mark", { dir: "h", w: 48, h: 48, radius: "full", fill: "muted", main: "center", cross: "center" }, [{ ...G("SearchX", 24, "muted-foreground"), name: "empty icon" }]),
+      ntext("title", "No results found", "h4"),
+      ntext("description", "Try adjusting your search or filter to find what you are looking for.", "span", "muted"),
       btn("Clear filters", "outline"),
     ]),
     anatomy: ["icon in a muted circle", "title + description: Text", "action: Button"],
@@ -162,7 +163,7 @@ export function patterns(): ComponentDef[] {
       F("header", { dir: "v", w: "fill", gap: 8 }, [text("Login to your account", "h4", "default", "fill"), text("Enter your email below to login to your account", "span", "muted", "fill")]),
       F("fields", { dir: "v", w: "fill", gap: 16 }, [
         I("Field", { variant: { State: "Default" }, props: { Label: "Email", "Show description": false }, w: "fill" }),
-        I("Field", { variant: { State: "Default" }, props: { Label: "Password", "Show description": false }, w: "fill", name: "Field password" }),
+        I("Field", { variant: { Type: "password", State: "Default" }, props: { Label: "Password", "Show description": false }, w: "fill", name: "Field password" }),
         I("Link", { variant: { State: "Default" }, props: { Label: "Forgot your password?" } }),
       ]),
       F("actions", { dir: "v", w: "fill", gap: 8 }, [btn("Login", "default", "default", "fill"), btn("Login with Google", "outline", "default", "fill")]),

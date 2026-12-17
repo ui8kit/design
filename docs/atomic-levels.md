@@ -24,17 +24,17 @@ level and is placed as an instance.
 | ATOM003 | An instance of a component the kit does not define. |
 | TOKEN001 | A fill or a stroke without a variable binding (a raw colour). |
 | TOKEN002 | A corner radius without a `radius-*` variable (0 and full pills excepted). |
-| GRID001 | Padding or gap off the grid: 8 px steps; 4 px steps only inside controls. |
+| GRID001 | Padding or gap off the grid: 8 px steps; 4 px steps only inside controls and small elements. |
 | GRID002 | Padding or gap not bound to a `space/N` variable. |
-| GRID003 | A fixed size of a primitive or a component off the grid (1 px hairlines and the icon scale excepted). |
+| GRID003 | A fixed width or height off the grid at any level: 8 px; 4 px for small elements (1 px hairlines and the 375 / 343 px device widths excepted). |
+| GRID004 | A Button, Input or Select that is not 32, 40 or 48 px high. |
+| GRID005 | A measured height (or a desktop screen block width) off the grid, read back from the built file. |
 | TEXT001 | Cyrillic characters in the repository or in a file. |
 | DET001, DET002 | Two builds differ, or the rebuild differs from the committed `.fig`. |
 | FIG001 to FIG003 | The committed file is missing, stale, or FigCraft reports a problem re-importing it. |
 
 ## The 8 + 4 grid
 
-From rule 03 of [ui8kit/contract](https://github.com/ui8kit/contract): layout spacing uses 8 px steps; 4 px steps
-are allowed only inside controls (Button, Input, Textarea, Select and its options, Checkbox, Radio, Switch, Badge);
-no half steps and no arbitrary values. shadcn classes that break the rule are snapped by `tw()`
-(`gap-1.5` becomes 8 px in a control, `py-3` becomes 16 px outside one), and each snap is listed in the
-"Derived from shadcn" notes of the component's documentation frame.
+From rule 03 of [ui8kit/contract](https://github.com/ui8kit/contract): every size and space is a multiple of 8 px;
+4 px steps are allowed only for small elements and inside controls; no half steps and no arbitrary values.
+Standard controls are 32, 40 or 48 px high. The full rule and its checks are in [grid.md](grid.md).

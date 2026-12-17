@@ -10,19 +10,22 @@ building anything.
 | [`figma/dashboard.fig`](figma/dashboard.fig) | The kit plus dashboard screens: overview, customers table, settings |
 | [`figma/marketing.fig`](figma/marketing.fig) | The kit plus website screens: landing, pricing, blog |
 | [`figma/commerce.fig`](figma/commerce.fig) | The kit plus store screens: catalog, product, cart, checkout |
+| [`figma/cabinet.fig`](figma/cabinet.fig) | The kit plus cabinet screens: widgets, a Kanban board, a calendar (month, week, day) |
 
 Previews of every page are in [`figma/previews/`](figma/previews/).
 
 ## What is inside a file
 
 1. **Cover, Read Me, Changelog**
-2. **Foundations**: color variables, the 8 + 4 spacing scale, radii, text styles, effects, grid and breakpoints
+2. **Foundations**: color variables, the 8 + 4 spacing scale ([docs/grid.md](docs/grid.md)), radii, text styles, effects, grid and breakpoints
    (1440, 1024, 375) and Lucide icons
 3. **Primitives** (atoms): the 19 primitives of [UI8Kit codegen](https://github.com/ui8kit/codegen) plus Slot, with
    states (hover, focus, pressed, disabled, invalid) and a documentation frame each (anatomy, props table, examples)
-4. **Components** (molecules): Field, Badge, Alert, Card, Tabs, Menu, Pagination, Toast, Breadcrumb, Avatar and more
-5. **Patterns** (organisms): Nav Bar, Sidebar, Data Table, Empty State, Stepper, Login Form and more
-6. **Templates**: Dashboard Shell, Settings Page, Auth, Marketing Page, Shop Page
+4. **Components** (molecules): Field, Badge, Alert, Card, Tabs, Menu, Pagination, Toast, Breadcrumb, Avatar, Delta,
+   Chip, Kanban Card, Calendar Event and more
+5. **Patterns** (organisms): Nav Bar, Sidebar, Data Table, Empty State, Stepper, Login Form, cabinet widgets
+   (metric, progress, status breakdown, deadlines, activity feed, note, quick actions), Kanban Board, Calendar and more
+6. **Templates**: Dashboard Shell, Settings Page, Auth, Marketing Page, Shop Page, Cabinet Shell
 7. **Screens**: login and dashboard at 1440 and 375, light and dark (each app file has its own screens)
 8. **Themes**: the same screen in every skin and mode
 

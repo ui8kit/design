@@ -6,6 +6,8 @@ import { GLYPHS } from "../primitives";
 const B = (variant: string, size = "default", label = "Action", more: Record<string, string | boolean> = {}) =>
   I("Button", { variant: { Variant: variant, Size: size, State: "Default" }, props: { Label: label, ...more } });
 
+const FIELD_VALUE: Record<string, string> = { email: "name@example.com", password: "••••••••", text: "Placeholder" };
+
 export function components(): ComponentDef[] {
   const defs: ComponentDef[] = [];
 
@@ -13,7 +15,7 @@ export function components(): ComponentDef[] {
   defs.push({
     name: "Field", level: "component", group: "Forms", source: "shadcn field + Input (the label text follows the Label recipe)",
     description: "A labelled form control with an optional description and an error message.",
-    axes: [{ name: "State", values: ["Default", "Invalid", "Disabled"] }],
+    axes: [{ name: "Type", values: ["email", "password", "text"] }, { name: "State", values: ["Default", "Invalid", "Disabled"] }],
     properties: [
       { name: "Label", type: "text", ref: "label", default: "Email" },
       { name: "Description", type: "text", ref: "desc", default: "We will never share your email." },
@@ -23,10 +25,11 @@ export function components(): ComponentDef[] {
     ],
     build: (v) => F("field", { dir: "v", w: 320, gap: 8 }, [
       F("label", { dir: "h", opacity: v.State === "Disabled" ? 0.5 : 1 }, [T("Email", "label", { size: "sm", weight: "medium", ref: "label" })]),
-      I("Input", { variant: { State: v.State!, Content: "Placeholder" }, props: { Value: "name@example.com" }, w: "fill" }),
+      I("Input", { variant: { State: v.State!, Content: v.Type === "password" ? "Value" : "Placeholder" }, props: { Value: FIELD_VALUE[v.Type!]! }, w: "fill" }),
       T("We will never share your email.", "desc", { size: "xs", color: "muted-foreground", w: "fill", ref: ["desc", "desc-show"] }),
       T("Please enter a valid email.", "message", { size: "xs", color: "destructive", w: "fill", ref: ["message", "msg-show"], visible: v.State === "Invalid" }),
     ]),
+    derived: ["Type is drawn as the input text: email shows name@example.com, password shows masked dots, text shows a neutral placeholder."],
     anatomy: ["label: Label", "control: Input", "description: Text (Show description)", "message: Text (Show message; shown when Invalid)"],
     examples: [{ name: "email", variant: { State: "Default" } }, { name: "invalid", variant: { State: "Invalid" }, props: { "Show message": true } }],
   });
@@ -45,7 +48,7 @@ export function components(): ComponentDef[] {
         destructive: { fill: "destructive", color: "destructive-foreground" },
       };
       const s = map[v.Variant!]!;
-      return F("badge", { dir: "h", h: 20, pad: [0, 8], gap: 4, radius: "full", main: "center", cross: "center", fill: s.fill, stroke: s.stroke }, [
+      return F("badge", { dir: "h", h: 24, pad: [0, 8], gap: 4, radius: "full", main: "center", cross: "center", fill: s.fill, stroke: s.stroke }, [
         T("Badge", "label", { size: "xs", weight: "medium", color: s.color, ref: "label" }),
       ]);
     },
@@ -149,7 +152,7 @@ export function components(): ComponentDef[] {
         B("ghost", "default", "Next"),
       ]);
     },
-    anatomy: ["previous / next: Button", "page: Button sm"], derived: ["PaginationLink size=icon (36 px square with a number) is drawn as Button size sm: icon buttons carry no label in the kit."], examples: [{ name: "few" }, { name: "many", variant: { Pages: "many" } }],
+    anatomy: ["previous / next: Button", "page: Button sm"], derived: ["PaginationLink size=icon (a square with a number) is drawn as Button size sm: icon buttons carry no label in the kit."], examples: [{ name: "few" }, { name: "many", variant: { Pages: "many" } }],
   });
 
   // ---- Toast ---------------------------------------------------------------------------------------------

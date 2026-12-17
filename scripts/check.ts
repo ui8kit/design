@@ -1,14 +1,15 @@
 #!/usr/bin/env bun
 // bun run check [app ...] [--quick]
 // Gates: atomic levels, token bindings, the 8 + 4 grid, no Cyrillic, spec determinism; without --quick also:
-// byte-identical engine rebuild equal to the committed figma/<app>.fig, and a clean FigCraft re-import.
+// byte-identical engine rebuild equal to the committed figma/<app>.fig, a clean FigCraft re-import and the
+// measured 8 + 4 check (GRID005) on the sizes FigCraft lays out.
 // --quick needs no engine (CI without access to the engine runs it on the committed files).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { buildFile } from "../packages/file";
-import { atomic, cyrillicFiles, cyrillicSpec, grid, tokens, type Finding } from "../packages/checks";
+import { atomic, cyrillicFiles, cyrillicSpec, grid, measured, tokens, type Finding } from "../packages/checks";
 import { ROOT, cliEnv, compile, figcraftCli, run } from "./engine";
 import { apps, loadApp } from "./build";
 
@@ -52,6 +53,9 @@ for (const id of ids.length ? ids : apps()) {
   const bad = info.split("\n").filter((l) => /not imported|warning|unsupported|skipped/i.test(l));
   const pages = (info.match(/^page /gm) ?? []).length;
   report(id + " re-import", bad.map((l) => ({ rule: "FIG003", where: id, message: l.trim() })), "FigCraft reads " + pages + " pages: " + info.split("\n")[0]!.replace(/^.*?\(/, "("));
+  const doc = path.join(tmp, id + ".measure.json");
+  run([cli, "convert", committed, doc], { env: cliEnv() });
+  report(id + " measured 8+4", measured(JSON.parse(fs.readFileSync(doc, "utf8")), id), "every component height and screen block is on the grid as FigCraft lays it out");
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 if (failed) { console.log("\nchecks failed"); process.exit(1); }

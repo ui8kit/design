@@ -20,6 +20,9 @@ import { templates } from "../templates";
 import { appTemplates } from "../templates/apps";
 import { appComponents } from "../components/apps";
 import { appPatterns } from "../patterns/apps";
+import { cabinetComponents } from "../components/cabinet";
+import { cabinetPatterns } from "../patterns/cabinet";
+import { cabinetTemplates } from "../templates/cabinet";
 import type { ScreenDef } from "../screens";
 import { CHANGELOG, KIT_VERSION } from "./meta";
 
@@ -45,7 +48,7 @@ export function createKit(root: string): { kit: Kit; skins: Skin[]; codegen: Cod
   const codegen = new Codegen(root);
   const recipes = loadRecipes(root);
   const kit = new Kit();
-  kit.add(...iconDefs(root), ...primitives({ recipes, codegen }), ...components(), ...appComponents(), ...patterns(), ...appPatterns(), ...templates(), ...appTemplates());
+  kit.add(...iconDefs(root), ...primitives({ recipes, codegen }), ...components(), ...appComponents(), ...cabinetComponents(), ...patterns(), ...appPatterns(), ...cabinetPatterns(), ...templates(), ...appTemplates(), ...cabinetTemplates());
   return { kit, skins, codegen };
 }
 

@@ -1,7 +1,7 @@
 // Level 3, Patterns added for the app files (dashboard, marketing, commerce).
 import type { ComponentDef } from "../core/kit";
 import { F, G, I, type FNode } from "../core/node";
-import { btn, iconBtn, image, link, swap, text } from "../core/compose";
+import { btn, iconBtn, image, link, ntext, swap, text } from "../core/compose";
 
 const DESK = 1440, MOB = 375;
 const section = (name: string, desk: boolean, kids: FNode[], o: { fill?: string; gap?: number; cross?: any } = {}) =>
@@ -20,7 +20,7 @@ export function appPatterns(): ComponentDef[] {
     description: "The title row of an app page with its actions.",
     axes: [{ name: "Actions", values: ["one", "two"] }],
     build: (v) => F("page header", { dir: "h", w: 1120, gap: 16, main: "space-between", cross: "center" }, [
-      F("titles", { dir: "v", gap: 8 }, [text("Customers", "h3"), text("Manage your customers and their orders.", "span", "muted")]),
+      F("titles", { dir: "v", gap: 8 }, [ntext("title", "Customers", "h3"), ntext("subtitle", "Manage your customers and their orders.", "span", "muted")]),
       F("actions", { dir: "h", gap: 8 }, v.Actions === "two" ? [btn("Export", "outline", "default", undefined, "Download"), btn("Add customer", "default", "default", undefined, "Plus")] : [btn("Add customer", "default", "default", undefined, "Plus")]),
     ]),
     anatomy: ["titles: Text", "actions: Button"],
@@ -30,7 +30,7 @@ export function appPatterns(): ComponentDef[] {
     description: "Profile fields and notification switches with a save action.",
     build: () => F("settings panel", { dir: "v", w: 720, pad: 32, gap: 24, fill: "card", stroke: "border", radius: "xl" }, [
       F("titles", { dir: "v", w: "fill", gap: 8 }, [text("Profile", "h4"), text("This is how others will see you on the site.", "span", "muted")]),
-      I("Field", { variant: { State: "Default" }, props: { Label: "Display name", Description: "Your public name." }, w: "fill" }),
+      I("Field", { variant: { Type: "text", State: "Default" }, props: { Label: "Display name", Description: "Your public name." }, w: "fill" }),
       I("Field", { variant: { State: "Default" }, props: { Label: "Email", "Show description": false }, w: "fill", name: "Field email" }),
       I("Separator", { variant: { Orientation: "horizontal" }, w: "fill" }),
       F("titles notifications", { dir: "v", w: "fill", gap: 8 }, [text("Notifications", "h4"), text("Choose what we email you about.", "span", "muted")]),
@@ -242,7 +242,7 @@ export function appPatterns(): ComponentDef[] {
     description: "Contact, shipping and payment details.",
     build: () => {
       const pair = (a: FNode, b: FNode) => row("pair", [a, b], 16);
-      const field = (label: string, _value: string) => I("Field", { variant: { State: "Default" }, props: { Label: label, "Show description": false }, w: "fill", name: label });
+      const field = (label: string, _value: string) => I("Field", { variant: { Type: label === "Email" ? "email" : "text", State: "Default" }, props: { Label: label, "Show description": false }, w: "fill", name: label });
       const method = (label: string, on: boolean) => F(label, { dir: "h", w: "fill", gap: 8, cross: "center" }, [I("Radio", { variant: { Checked: on ? "true" : "false", State: "Default" } }), I("Label", { props: { Text: label } })]);
       return F("checkout form", { dir: "v", w: 736, gap: 24 }, [
         text("Contact", "h4"), field("Email", "you@example.com"),

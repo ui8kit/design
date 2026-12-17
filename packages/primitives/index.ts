@@ -65,6 +65,8 @@ export function primitives({ recipes: R, codegen: cg }: PrimitiveCtx): Component
   const bv = R.button!.cva.buttonVariants!;
   const BV = ["default", "secondary", "outline", "ghost", "destructive", "link"];
   const BS = ["sm", "default", "lg", "icon"];
+  // UI8Kit control heights on the 8 px grid: sm 32, default 40, lg 48 (shadcn h-8 / h-9 / h-10 move up one step)
+  const CONTROL_H: Record<string, number> = { sm: 32, default: 40, lg: 48, icon: 40 };
   defs.push({
     name: "Button", level: "primitive", group: "Actions", source: src("button", "button (buttonVariants)"),
     description: cg.get("button").docs,
@@ -80,8 +82,8 @@ export function primitives({ recipes: R, codegen: cg }: PrimitiveCtx): Component
       const r = fo(cvaClasses(bv, { variant: v.Variant!, size: v.Size! }), "control", state);
       const color = r.text.color ?? "foreground";
       const icon = v.Size === "icon";
-      const frame: FrameOpts = { ...r.frame, dir: "h", main: "center", cross: "center" };
-      if (!icon) frame.w = "hug";
+      const frame: FrameOpts = { ...r.frame, dir: "h", main: "center", cross: "center", h: CONTROL_H[v.Size!] };
+      if (icon) frame.w = CONTROL_H.icon; else frame.w = "hug";
       if (state === "pressed" && !frame.fill) frame.fill = "accent";
       return F("button", frame, [
         G("Plus", 16, color, icon ? "icon-swap" : ["icon-show", "icon-swap"]),
@@ -91,7 +93,7 @@ export function primitives({ recipes: R, codegen: cg }: PrimitiveCtx): Component
     anatomy: ["button: auto layout, height from the size recipe", "icon: Icon/* glyph (Show icon, Icon swap)", "label: text (Label)"],
     propsTable: propsTable(cg, "button", { Type: "code only (button type)", Href: "code only (anchor mode; looks the same)", Disabled: "State=Disabled", Pressed: "State=Pressed", Expanded: "code only (aria-expanded)" }),
     examples: ex("button"),
-    derived: ["Variant and Size come from shadcn buttonVariants; codegen has no visual axes for Button.", "State=Pressed has no shadcn recipe: hover classes plus the accent fill of the toggle recipe.", "Sizes xs and icon-xs/sm/lg are not drawn (icon uses size-9)."],
+    derived: ["Variant and Size come from shadcn buttonVariants; codegen has no visual axes for Button.", "State=Pressed has no shadcn recipe: hover classes plus the accent fill of the toggle recipe.", "Sizes xs and icon-xs/sm/lg are not drawn. Heights follow the UI8Kit 8 px grid: sm 32, default 40, lg 48, icon 40 x 40 (shadcn uses 32, 36, 40)."],
   });
 
   // ---- Link ----------------------------------------------------------------------------------------
@@ -163,8 +165,8 @@ export function primitives({ recipes: R, codegen: cg }: PrimitiveCtx): Component
   defs.push({
     name: "Input", level: "primitive", group: "Forms", source: src("input", "input"), description: cg.get("input").docs, axes: fieldAxes,
     properties: [{ name: "Value", type: "text", ref: "value", default: "Placeholder" }, { name: "Show icon", type: "boolean", ref: "icon-show", default: false }, { name: "Icon", type: "instanceSwap", ref: "icon-swap", default: "Icon/Search", preferred: GLYPHS }],
-    build: field("input", "input", R.input!, 36, false),
-    anatomy: ["input: bordered field, h-9 (36 px)", "icon: optional leading glyph", "value: placeholder or value text"],
+    build: field("input", "input", R.input!, 40, false),
+    anatomy: ["input: bordered field, 40 px (shadcn h-9 moved to the 8 px grid)", "icon: optional leading glyph", "value: placeholder or value text"],
     propsTable: propsTable(cg, "input", { Type: "code only (the look is the same for text, email, password, ...)", Disabled: "State=Disabled", AriaInvalid: "State=Invalid", Value: "Content=Value + text property Value", Placeholder: "Content=Placeholder + text property Value", Required: "code only", ReadOnly: "code only" }),
     examples: ex("input"), derived: ["text-base md:text-sm: the kit is drawn at desktop width, so text-sm.", "w-full: the component is 240 px wide; instances stretch it."],
   });
@@ -179,8 +181,8 @@ export function primitives({ recipes: R, codegen: cg }: PrimitiveCtx): Component
   defs.push({
     name: "Select", level: "primitive", group: "Forms", source: src("select", "select (select-trigger)"), description: cg.get("select").docs, axes: fieldAxes,
     properties: [{ name: "Value", type: "text", ref: "value", default: "Select a fruit" }],
-    build: field("select", "select-trigger", R.select!, 36, false),
-    anatomy: ["select: bordered trigger, h-9", "value: placeholder or selected option", "chevron: chevron-down glyph"],
+    build: field("select", "select-trigger", R.select!, 40, false),
+    anatomy: ["select: bordered trigger, 40 px", "value: placeholder or selected option", "chevron: chevron-down glyph"],
     propsTable: propsTable(cg, "select", { Disabled: "State=Disabled", AriaInvalid: "State=Invalid", Value: "Content=Value + text property Value", Options: "Select Option instances in a menu", Multiple: "code only" }),
     examples: ex("select"), derived: ["UI8Kit renders the native select (rule 02); the chevron is drawn to show the closed control."],
   });
@@ -261,8 +263,12 @@ export function primitives({ recipes: R, codegen: cg }: PrimitiveCtx): Component
   defs.push({
     name: "Separator", level: "primitive", group: "Layout", source: src("separator", "separator"), description: cg.get("separator").docs,
     axes: [{ name: "Orientation", values: ["horizontal", "vertical"] }],
-    build: (v) => F("separator", { dir: "h", w: v.Orientation === "horizontal" ? 192 : 1, h: v.Orientation === "horizontal" ? 1 : 48, fill: "border" }),
-    anatomy: ["separator: a 1 px hairline, bg-border"],
+    // the hairline sits in an 8 px band, so a separator in a stack keeps every size on the 8 px grid
+    build: (v) => v.Orientation === "horizontal"
+      ? F("separator", { dir: "v", w: 192, h: 8, pad: [4, 0, 0, 0] }, [F("line", { dir: "h", w: "fill", h: 1, fill: "border" })])
+      : F("separator", { dir: "h", w: 8, h: 48, pad: [0, 0, 0, 4] }, [F("line", { dir: "h", w: 1, h: "fill", fill: "border" })]),
+    anatomy: ["separator: an 8 px band (the layout size)", "line: a 1 px hairline, bg-border, 4 px into the band"],
+    derived: ["The 1 px line is drawn inside an 8 px band so stacks with a separator stay on the 8 px grid."],
     propsTable: propsTable(cg, "separator", { Orientation: "variant property Orientation", Decorative: "code only (role)" }), examples: ex("separator"),
   });
 
